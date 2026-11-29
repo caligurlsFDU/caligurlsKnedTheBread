@@ -1,6 +1,9 @@
+//CALI 46 branch created
+ 
 #include "ingredients.h"
 #include <algorithm>
 #include <cctype>
+#include <vector>
 
 const int num_ingredients = 10;
 
@@ -19,6 +22,22 @@ const std::string ingredientNames[num_ingredients + 1] =
     "Mayo"             // 10
 };
 
+const std::vector<std::vector<std::string>> ingredientAliases =
+{
+    //alternate ingredient names go here. blank alias table
+    { },                       // 0 unused
+    { },                       // 1
+    { },                       // 2
+    { },                       // 3
+    { },                       // 4
+    { },                       // 5
+    { },                       // 6
+    { },                       // 7
+    { },                       // 8
+    { },                       // 9
+    { }                        // 10
+};
+
 Ingredient ingredients::fromNumber(int number)
 {
     if (isValidIngredient(number))
@@ -28,35 +47,45 @@ Ingredient ingredients::fromNumber(int number)
     return Ingredient::INVALID;
 }
 
+
 std::string ingredients::sanitize(const std::string& input)
 {
-    std::string result = input;
-
-    // trim
-    result.erase(0, result.find_first_not_of(" \t\r\n"));
-    result.erase(result.find_last_not_of(" \t\r\n") + 1);
-
-    // lowercase
-    std::transform(result.begin(), result.end(), result.begin(),
-        [](unsigned char c) { return std::tolower(c); });
-
+    std::string result;
+    for (unsigned char c : input)
+    {
+        if (std::isalpha(c))
+            result += static_cast<char>(std::tolower(c));
+    }
     return result;
 }
-
 
 Ingredient ingredients::fromText(const std::string& input)
 {
     std::string cleaned = sanitize(input);
 
+    if (cleaned.empty())
+        return Ingredient::INVALID;
+
     for (int i = 1; i <= num_ingredients; i++)
     {
+        // Check official ingredient name
         if (sanitize(ingredientNames[i]) == cleaned)
-        {
             return static_cast<Ingredient>(i);
+
+        // Check alternate ingredient names
+        if (i < static_cast<int>(ingredientAliases.size()))
+        {
+            for (const std::string& alias : ingredientAliases[i])
+            {
+                if (sanitize(alias) == cleaned)
+                    return static_cast<Ingredient>(i);
+            }
         }
     }
+
     return Ingredient::INVALID;
 }
+
 const double ingredientPrices[num_ingredients + 1] =
 {
     0.00, //unused 0

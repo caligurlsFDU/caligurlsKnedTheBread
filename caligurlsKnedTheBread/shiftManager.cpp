@@ -18,7 +18,8 @@ void shiftManager::runAllShifts(Game& game)
 			shiftConfig::getCustomerCount(shift) *
 			events.getCurrentEvent().customerMultiplier;
 
-		game.getOrderGenerator().startNewShift();
+		game.getOrderGenerator().startNewShift(shift);
+
 		orderBook = Customer::createCustomers(
 			game.getOrderGenerator(),
 			customersPerShift,
@@ -26,6 +27,7 @@ void shiftManager::runAllShifts(Game& game)
 			events.getCurrentEvent().scrambleText);
 
 		customerIndex = 0;
+		game.PreviewUtilitiesBill(shift);
 
 		runShift(shift, game);
 

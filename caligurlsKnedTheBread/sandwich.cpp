@@ -1,6 +1,4 @@
 #include "sandwich.h"
-#include "shop.h"
-#include "ingredients.h"
 #include <algorithm>
 #include <sstream>
 #include <unordered_map>
@@ -118,26 +116,28 @@ bool Sandwich::matchesOrder(const std::string& correctSandwich) const
 		}
 		
 	}
-	double Sandwich::giveCash(const std::vector<std::string>& correctIngredients)
-		{
+	// Calculates money earned from correctly added ingredients.
+	double Sandwich::giveCash(
+		const std::vector<std::string>& correctIngredients,
+		const ingredientBook& book)
+	{
 		int totalCents = 0;
+
 		for (const std::string& correctIngredient : correctIngredients)
 		{
-			auto it = std::find(ingredients.begin(), ingredients.end(), correctIngredient);
+			auto it = std::find(ingredients.begin(),
+				ingredients.end(), correctIngredient);
+
 			if (it != ingredients.end())
 			{
-				//Price of ingredient from the shop
-				for (int item = 1; item <= shop::getItemCount(); item++)
-				{
-					if (ingredients::getIngredientName(item) == correctIngredient)
-					{
-						int priceCents = shop::getPriceCents(item);
-						//Markup
-						totalCents += (priceCents * 3 + 1) / 2;
-						break;
-					}
-				}
+				// Retrieve ingredient price from the ingredient book
+				int priceCents = book.getPriceCents(correctIngredient);
+
+				// Apply 50% markup
+				totalCents += (priceCents * 3 + 1) / 2;
 			}
 		}
+
+		// Convert cents to dollars
 		return totalCents / 100.0;
 	}

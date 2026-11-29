@@ -18,8 +18,9 @@ void orderGenerator::startNewGame()
 }
 
 // clears used orders since it is only required to avoid duplicates within a single shift, not across the entire game
-void orderGenerator::startNewShift()
+void orderGenerator::startNewShift(int shift)
 {
+	currentShift = shift;
 	usedSignatures.clear();
 }
 
@@ -96,7 +97,7 @@ int orderGenerator::randomBetween(int low, int high)
 // assigns a random code word to each selected ingredient
 std::vector<PickedItem> orderGenerator::pickFromCategory(Category category, int count)
 {
-	std::vector<const IngredientData*> list = book.getByCategory(category);
+	std::vector<const IngredientData*> list = book.getByCategory(category, currentShift);
 	std::shuffle(list.begin(), list.end(), rng);
 
 	if (count > static_cast<int>(list.size()))

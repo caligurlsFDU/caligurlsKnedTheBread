@@ -4,7 +4,7 @@
 
 bool orderCommand::isOrderUp(std::string input)
 {
-	return ingredients::sanitize(input) == "order up";
+	return ingredients::sanitize(input) == "orderup";
 }
 
 bool orderCommand::isBin(std::string input)
