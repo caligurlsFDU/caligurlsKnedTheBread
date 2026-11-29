@@ -135,14 +135,14 @@ double Game::serveCustomer(Customer& customer, int shift)
 				continue;
 			}
 
-			Ingredient ing = ingredients::fromText(input);
-			if (ing == Ingredient::INVALID)
+			string name = book.findIngredient(input, shift);
+
+			if (name.empty())
 			{
 				cout << "\"" << input << "\" wasn't accepted. Check your spelling.\n";
 				continue;
 			}
 
-			string name = ingredients::getIngredientName(static_cast<int>(ing));
 			const vector<string>& current = sandwich.getIngredients();
 
 			if (find(current.begin(), current.end(), name) != current.end())
@@ -246,7 +246,7 @@ double Game::serveCustomer(Customer& customer, int shift)
 	}
 
 	double stars = sandwich.orderStars(correctIngredients);
-	double cashEarned = sandwich.giveCash(correctIngredients);
+	double cashEarned = sandwich.giveCash(correctIngredients, book);
 	double cashPlusBonus = 0;
 	double timeMultiplier = 1;
 	string orderBonus = " ";

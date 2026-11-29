@@ -62,16 +62,27 @@ std::string ingredients::sanitize(const std::string& input)
 Ingredient ingredients::fromText(const std::string& input)
 {
     std::string cleaned = sanitize(input);
-    if (cleaned.empty()) return Ingredient::INVALID;
 
-    for (int i = 1; i < static_cast<int>(ingredientAliases.size()); i++)
+    if (cleaned.empty())
+        return Ingredient::INVALID;
+
+    for (int i = 1; i <= num_ingredients; i++)
     {
-        for (const std::string& alias : ingredientAliases[i])
+        // Check official ingredient name
+        if (sanitize(ingredientNames[i]) == cleaned)
+            return static_cast<Ingredient>(i);
+
+        // Check alternate ingredient names
+        if (i < static_cast<int>(ingredientAliases.size()))
         {
-            if (sanitize(alias) == cleaned)
-                return static_cast<Ingredient>(i);
+            for (const std::string& alias : ingredientAliases[i])
+            {
+                if (sanitize(alias) == cleaned)
+                    return static_cast<Ingredient>(i);
+            }
         }
     }
+
     return Ingredient::INVALID;
 }
 

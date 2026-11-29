@@ -21,7 +21,7 @@ void shiftManager::runAllShifts(Game& game)
 		{
 			const int customersPerShift = shiftConfig::getCustomerCount(shift);
 
-			game.getOrderGenerator().startNewShift();
+			game.getOrderGenerator().startNewShift(shift);
 			orderBook = Customer::createCustomers(game.getOrderGenerator(), customersPerShift);
 			customerIndex = 0;
 			game.PreviewUtilitiesBill(shift);

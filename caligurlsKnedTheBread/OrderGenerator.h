@@ -37,7 +37,7 @@ public:
     explicit orderGenerator(const ingredientBook& book);
 
     void startNewGame();
-    void startNewShift();
+    void startNewShift(int shift = 1);
     order generateOrder();
 
 private:
@@ -59,4 +59,5 @@ private:
     const ingredientBook& book;
     std::mt19937 rng;
     std::set<std::string> usedSignatures;
+    int currentShift = 1;
 };
