@@ -380,7 +380,7 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 	void Game::PreviewUtilitiesBill(int shift) {
 		utilities.generateCosts(shift);
 		clearScreen();
-		displayHeader(shift, 0, 0.0);
+		displayHeader(shift, 0, 0.0, "NORMAL DAY");
 		utilities.displayPreviewBreakdown();
 		pressEnterToContinue();
 	}

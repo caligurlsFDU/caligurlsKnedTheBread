@@ -163,7 +163,7 @@ void utilities::displayBreakdown() const
     cout << "║                                      ║\n";
     cout << "╚══════════════════════════════════════╝\n";
 }
-}
+
 
 void utilities::displayPreviewBreakdown() const
 {
