@@ -99,6 +99,7 @@ double utilities::getTotalCost() const
 }
 
 
+
 void utilities::displayBreakdown() const
 {
     cout << fixed << setprecision(2);
@@ -110,50 +111,50 @@ void utilities::displayBreakdown() const
     cout << "║  BILL SUMMARY                        ║\n";
     cout << "║  ----------------------------------  ║\n";
 
-    cout << "║  Rent:                 -$" << setw(5) << rent;
-    if (doubledCostName == "Rent") cout << " (TARIFF x2)";
-    cout << "       ║\n";
+    cout << "║  Rent:                 -$" << setw(5) << rent << "       ║\n";
+    if (doubledCostName == "Rent")
+        cout << "║    (TARIFF x2)                        ║\n";
 
     if (water > 0)
     {
-        cout << "║  Water:                -$" << setw(5) << water;
-        if (doubledCostName == "Water") cout << " (TARIFF x2)";
-        cout << "       ║\n";
+        cout << "║  Water:                -$" << setw(5) << water << "       ║\n";
+        if (doubledCostName == "Water")
+            cout << "║    (TARIFF x2)                        ║\n";
     }
 
     if (electricity > 0)
     {
-        cout << "║  Electricity:          -$" << setw(5) << electricity;
-        if (doubledCostName == "Electricity") cout << " (TARIFF x2)";
-        cout << "       ║\n";
+        cout << "║  Electricity:          -$" << setw(5) << electricity << "       ║\n";
+        if (doubledCostName == "Electricity")
+            cout << "║    (TARIFF x2)                        ║\n";
     }
 
     if (gas > 0)
     {
-        cout << "║  Gas:                  -$" << setw(5) << gas;
-        if (doubledCostName == "Gas") cout << " (TARIFF x2)";
-        cout << "       ║\n";
+        cout << "║  Gas:                  -$" << setw(5) << gas << "       ║\n";
+        if (doubledCostName == "Gas")
+            cout << "║    (TARIFF x2)                        ║\n";
     }
 
     if (internet > 0)
     {
-        cout << "║  Internet:             -$" << setw(5) << internet;
-        if (doubledCostName == "Internet") cout << " (TARIFF x2)";
-        cout << "       ║\n";
+        cout << "║  Internet:             -$" << setw(5) << internet << "       ║\n";
+        if (doubledCostName == "Internet")
+            cout << "║    (TARIFF x2)                        ║\n";
     }
 
     if (groceries > 0)
     {
-        cout << "║  Groceries:            -$" << setw(5) << groceries;
-        if (doubledCostName == "Groceries") cout << " (TARIFF x2)";
-        cout << "       ║\n";
+        cout << "║  Groceries:            -$" << setw(5) << groceries << "       ║\n";
+        if (doubledCostName == "Groceries")
+            cout << "║    (TARIFF x2)                        ║\n";
     }
 
     if (miscellaneous > 0)
     {
-        cout << "║  Miscellaneous:        -$" << setw(5) << miscellaneous;
-        if (doubledCostName == "Miscellaneous") cout << " (TARIFF x2)";
-        cout << "       ║\n";
+        cout << "║  Miscellaneous:        -$" << setw(5) << miscellaneous << "       ║\n";
+        if (doubledCostName == "Miscellaneous")
+            cout << "║    (TARIFF x2)                        ║\n";
     }
 
     cout << "║  TOTAL AMOUNT DUE:     -$" << setw(5) << getTotalCost() << "       ║\n";
@@ -163,7 +164,6 @@ void utilities::displayBreakdown() const
     cout << "║                                      ║\n";
     cout << "╚══════════════════════════════════════╝\n";
 }
-
 
 void utilities::displayPreviewBreakdown() const
 {
