@@ -66,7 +66,7 @@ vector<Customer> Customer::createCustomers(
 		if (scrambleText)
 		{
 			customers.back().scrambleOrder();
-		}customers.emplace_back(newOrder.getDisplayText(), realNames);
+		}
 	}
 	return customers;
 }
