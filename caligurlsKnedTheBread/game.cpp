@@ -23,7 +23,6 @@ constexpr int finishSandwichOption = 11;
 Game::Game() : generator(book)
 {
 }
-
 // startGame
 // Entry point for a play session. Hands control to the shift manager, which
 // runs every shift and calls back into this Game (via *this) whenever a

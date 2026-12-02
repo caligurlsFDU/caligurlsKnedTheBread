@@ -13,6 +13,7 @@ public:
 	void startGame();
 	double serveCustomer(Customer& customer, int shift, double payMultiplier, bool allOrNothing);
 	double getCashTotal() const;
+	double getBillTotal() const { return utilities.getTotalCost(); } // KNED
 	double getShiftTotal() const;
 	double getAverageRating() const;
 	void giveCash(double cashEarned);

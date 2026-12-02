@@ -10,6 +10,8 @@
 
 void shiftManager::runAllShifts(Game& game)
 {
+	kned.newGame(); // KNED: fresh ratings for this run
+
 	for (int shift = 1; shift <= shiftConfig::getTotalShifts(); shift++)
 	{
 		events.rollEvent(shift);
@@ -34,9 +36,15 @@ void shiftManager::runAllShifts(Game& game)
 		if (!game.payUtilities(shift, currentShift.getAverageRating(),
 			events.getCurrentEvent().name))
 		{
+			kned.sayEnding(false);       // KNED: game-over line
+			game.pressEnterToContinue(); // KNED: pause so it's readable
 			game.gameOver(shift);
 			return;
 		}
+		
+		kned.sayEnding(true);        // KNED: high / middle / low ending
+
+		game.pressEnterToContinue(); // KNED: pause so it's readable
 
 		int choice = showShiftEnd(game);
 
@@ -56,7 +64,12 @@ void shiftManager::runShift(int shift, Game& game)
 	game.resetShiftTotal();
 	currentShift.startShift(shift);
 	game.clearScreen();
+	
+	// KNED: shift briefing, then Kned's take on today's event
 
+	kned.sayBriefing(shift);
+	const dailyEvent& today = events.getCurrentEvent();
+	kned.sayEvent(today.isNormalDay() ? "NORMAL DAY" : today.name);
 	events.announceEvent();
 
 	int customerNumber = 1;
@@ -80,6 +93,27 @@ void shiftManager::runShift(int shift, Game& game)
 		customerIndex++;
 		customerNumber++;
 
+		// KNED: reaction, warnings, and maybe an idle thought
+
+		kned.sayReaction(rating);
+
+		bool pastHalfway = customerIndex * 2 >= static_cast<int>(orderBook.size());
+
+		kned.checkWarnings(currentShift.getAverageRating(), game.getCashTotal(),
+
+			game.getBillTotal(), pastHalfway);
+
+		bool moreCustomers = !currentShift.isShiftOver() &&
+
+			customerIndex < static_cast<int>(orderBook.size());
+
+		if (moreCustomers)
+
+		{
+
+			kned.maybeIdleThought();
+
+		}
 		game.pressEnterToContinue();
 	}
 
