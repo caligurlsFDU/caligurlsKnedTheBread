@@ -4,6 +4,8 @@
 #include <vector>
 #include <random>
 #include <algorithm>
+#include <cctype>
+#include <sstream>
 #include "customer.h"
 
 using namespace std;
@@ -37,16 +39,42 @@ std::string Customer::getOrder() const
 }
 void Customer::scrambleOrder()
 {
-	std::shuffle(orderPrompt.begin(), orderPrompt.end(),
-		std::mt19937(std::random_device{}()));
-}
-std::vector<std::string> Customer::getCorrectSandwich() const
-{
-	return customerOrder;
-}
-bool Customer::checkOrder(std::vector<std::string> orderToCheck) const
-{
-	return orderToCheck == customerOrder;
+	std::mt19937 rng(std::random_device{}());
+
+	std::stringstream sentence(orderPrompt);
+	std::string word;
+	std::string scrambledOrder;
+
+	while (sentence >> word)
+	{
+		std::vector<int> positions;
+
+		for (int i = 0; i < static_cast<int>(word.length()); i++)
+		{
+			if (isalpha(static_cast<unsigned char>(word[i])))
+				positions.push_back(i);
+		}
+
+		if (positions.size() >= 2)
+		{
+			std::uniform_int_distribution<int> pick(0, positions.size() - 1);
+
+			int first = pick(rng);
+			int second = pick(rng);
+
+			while (second == first)
+				second = pick(rng);
+
+			std::swap(word[positions[first]], word[positions[second]]);
+		}
+
+		if (!scrambledOrder.empty())
+			scrambledOrder += " ";
+
+		scrambledOrder += word;
+	}
+
+	orderPrompt = scrambledOrder;
 }
 
 vector<Customer> Customer::createCustomers(

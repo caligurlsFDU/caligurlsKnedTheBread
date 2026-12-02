@@ -19,13 +19,12 @@ std::string shiftScreens::getShiftOverText(int shift, double averageRating)
 std::string shiftScreens::getShiftEndOptionsText()
 {
 	return "1. Continue to next shift\n"
-		"2. Go to shop\n"
-		"3. Exit game\n";
+		"2. Exit game\n";
 }
 // Validates the user's choice for shift end options
 bool shiftScreens::isValidShiftEndOption(int option)
 {
-	return option >= 1 && option <= 3;
+	return option >= 1 && option <= 2;
 }
 // Returns the text for the shop screen
 std::string shiftScreens::getShopText()

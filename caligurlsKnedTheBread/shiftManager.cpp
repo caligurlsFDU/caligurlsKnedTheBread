@@ -42,10 +42,6 @@ void shiftManager::runAllShifts(Game& game)
 
 		if (choice == 2)
 		{
-			showShop(game);
-		}
-		else if (choice == 3)
-		{
 			std::cout << "Exiting game. Thank you for playing!\n";
 			return;
 		}

@@ -284,7 +284,11 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 	cout << "\nYou earned " << stars << " / 5 stars\n\n";
 	
 
-		cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned << " x " << timeMultiplier <<  orderBonus << " = $" << cashPlusBonus << "\n\n";
+	cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
+		<< " x " << timeMultiplier
+		<< " x " << payMultiplier
+		<< orderBonus
+		<< " = $" << cashPlusBonus << "\n\n";
 	}
 	else
 	{
