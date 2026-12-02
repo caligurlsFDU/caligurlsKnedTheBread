@@ -58,7 +58,7 @@ void Game::displayHeader(int shift, int customer, double starRating, const std::
 	cout << "║  Customer: " << left << setw(26) << customer << "║\n";
 	cout << "║  Cash Total: $" << left << setw(23) << fixed << setprecision(2) << cashTotal << "║\n";
 	cout << "║  Average Star Rating: " << left << setw(15) << fixed << setprecision(2) << starRating << "║\n";
-	cout << "║  Event: " << left << setw(26) << eventName << "║\n";
+	cout << "║  Event: " << left << setw(29) << eventName << "║\n";
 	cout << "╚══════════════════════════════════════╝" << endl;
 }
 // serveCustomer
