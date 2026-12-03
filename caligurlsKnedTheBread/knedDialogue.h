@@ -13,7 +13,7 @@
 //   originLines     - intro story, typed out slowly at game start
 //   tipLines        - Shift 1 tips, shown in order (one per customer)
 //   reactionLines   - 5 groups: Perfect, Good, Okay, Bad, Terrible
-//   briefingLines   - 2 lines per shift (Shifts 1-10): why it's harder now
+//   briefingLines   - 2-4 lines per shift (Shifts 1-10): why it's harder now
 //   eventLines      - 1 line per event + Normal Day
 //   idleThoughts    - random between-customer lines
 //   deathLines      - fail ending: The Great Molding takes Kned
@@ -25,6 +25,7 @@
 //   nextTip         - which tip comes next
 //   warnedStars, warnedMoney - true once that warning showed this shift
 //   textDelayMs     - typewriter speed for slow lines (0 = instant)
+//                     (any key skips to the end of the passage)
 //
 // Functions (each returns the text it showed, or "" if Kned stayed quiet):
 //   newGame()                                  - resets everything for a fresh run
@@ -91,5 +92,7 @@ private:
         const std::string& groupName);
     std::string show(const std::string& line);
     std::string showAll(const std::vector<std::string>& lines);
-    void slowPrint(const std::string& text);
+    std::string slowPrintAll(const std::vector<std::string>& lines);
+    bool skipPressed();
+    void clearKeyBuffer();
 };

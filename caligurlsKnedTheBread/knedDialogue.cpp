@@ -4,6 +4,13 @@
 #include <iostream>
 #include <thread>
 
+// Windows-only key check (_kbhit / _getch). The game already uses
+// system("cls"), so it runs on Windows. The #ifdef lets the test build
+// elsewhere; there, the skip just never triggers.
+#ifdef _WIN32
+#include <conio.h>
+#endif
+
 // ---------- Setup ----------
 
 knedDialogue::knedDialogue() : rng(std::random_device{}()) {
@@ -31,7 +38,7 @@ void knedDialogue::loadLines() {
     tipLines = {
         "Orders use code words. Figure out what they really mean.",
         "Pick ingredients by number. Press 11 when you're done.",
-        "Learn the names. Tomorrow there's no menu.",
+        "Learn the names. I don't trust Clarice around that menu board.",
         "Under 15 seconds earns a Quick bonus. Over 30 costs you."
     };
 
@@ -78,11 +85,15 @@ void knedDialogue::loadLines() {
     briefingLines = {
         { "Clarice gave us ten nights to prove my bakery pays its bills.",
           "Tonight's easy: one bill, and I'll walk you through it. We rise!" },
-        { "I'm done hand-holding you. No menu. Type the names yourself.",
-          "Clarice turned the water on. That's a new bill." },
+        { "Clarice took the menu board last night. Says it's 'building property.'",
+          "And I can't point at ingredients for you. No arms, remember?",
+          "So I'm done hand-holding you. Type the names yourself.",
+          "Oh, and she turned the water on. That's a new bill." },
         { "Word's out about my bakery. Clarice noticed. Electricity's on now.",
           "More bills, same crumbs. Make every sandwich count." },
-        { "Gas bill now too. Clarice says the oven isn't free.",
+        { "Clarice put fancy new fillings on her menu. So I ordered some too.",
+          "New ingredients tonight. Learn them fast. No menu, remember?",
+          "And the gas is on now. Clarice says the oven isn't free.",
           "Keep the dough fund up. I mean it." },
         { "Internet bill? I don't even have a phone. I'm bread.",
           "Halfway there. Five nights down, five to go." },
@@ -181,12 +192,7 @@ void knedDialogue::newGame() {
 
 // Game start: the origin story, typed out one letter at a time.
 std::string knedDialogue::sayOrigin() {
-    std::string all;
-    for (const std::string& line : originLines) {
-        slowPrint(line);
-        all += line + "\n";
-    }
-    return all;
+    return slowPrintAll(originLines);
 }
 
 // Before each customer on Shift 1: the next tip, in order.
@@ -272,12 +278,7 @@ std::string knedDialogue::checkWarnings(double shiftRating, double money,
 std::string knedDialogue::sayEnding(bool survivedAllShifts) {
     if (!survivedAllShifts) {
         std::cout << loseBanner;
-        std::string all;
-        for (const std::string& line : deathLines) {
-            slowPrint(line);
-            all += line + "\n";
-        }
-        return all;
+        return slowPrintAll(deathLines);
     }
     std::cout << winBanner;
     if (getOverallRating() >= HIGH_RATING) return showAll(highWinLines);
@@ -328,17 +329,54 @@ std::string knedDialogue::showAll(const std::vector<std::string>& lines) {
     return all;
 }
 
-// Typewriter effect: prints one letter at a time.
+// Typewriter effect: prints several lines one letter at a time.
+// Pressing any key prints the rest of the passage instantly.
 // std::flush makes each letter appear right away instead of all at once.
-void knedDialogue::slowPrint(const std::string& text) {
-    for (char c : text) {
-        std::cout << c << std::flush;
-        if (textDelayMs > 0)
-            std::this_thread::sleep_for(std::chrono::milliseconds(textDelayMs));
+std::string knedDialogue::slowPrintAll(const std::vector<std::string>& lines) {
+    std::string all;
+    bool skipping = (textDelayMs <= 0);  // tests use 0 = instant
+
+    clearKeyBuffer();  // ignore keys pressed before the text started
+    if (!skipping) std::cout << "(Press any key to skip)\n\n";
+
+    for (const std::string& line : lines) {
+        for (char c : line) {
+            std::cout << c << std::flush;
+            if (!skipping) {
+                if (skipPressed()) skipping = true;  // dump the rest at once
+                else std::this_thread::sleep_for(std::chrono::milliseconds(textDelayMs));
+            }
+        }
+        std::cout << "\n";
+        all += line + "\n";
+
+        // Short pause between lines, checked in small steps so a key
+        // press still skips right away.
+        for (int waited = 0; !skipping && waited < textDelayMs * 10; waited += 10) {
+            if (skipPressed()) skipping = true;
+            else std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        }
     }
-    std::cout << "\n";
-    if (textDelayMs > 0)  // short pause between lines
-        std::this_thread::sleep_for(std::chrono::milliseconds(textDelayMs * 10));
+    return all;
+}
+
+// True if the player pressed a key. Also removes that key so it
+// doesn't leak into the next input prompt.
+bool knedDialogue::skipPressed() {
+#ifdef _WIN32
+    if (_kbhit()) {
+        clearKeyBuffer();
+        return true;
+    }
+#endif
+    return false;
+}
+
+// Throws away any keys waiting to be read.
+void knedDialogue::clearKeyBuffer() {
+#ifdef _WIN32
+    while (_kbhit()) _getch();
+#endif
 }
 
 std::vector<std::string> knedDialogue::allLines() const {
