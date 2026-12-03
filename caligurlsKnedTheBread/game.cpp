@@ -193,7 +193,7 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 				cout << "Added " << name << ".\n";
 			}
 		}
-		else if (userChoice == static_cast<int>(availableIngredients.size()) + 1)
+		else if (userChoice == removeIngredientOption)
 		{
 			const vector<string>& currentIngredients = sandwich.getIngredients();
 
@@ -227,7 +227,7 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 				cout << "Choose a valid ingredient number to remove.\n";
 			}
 		}
-		else if (userChoice == finishSandwichOption)
+		else if (userChoice == static_cast<int>(availableIngredients.size()) + 1)
 		{
 			sandwichMade = true;
 		}
