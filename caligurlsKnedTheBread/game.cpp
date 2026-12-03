@@ -23,7 +23,6 @@ constexpr int finishSandwichOption = 11;
 Game::Game() : generator(book)
 {
 }
-
 // startGame
 // Entry point for a play session. Hands control to the shift manager, which
 // runs every shift and calls back into this Game (via *this) whenever a
@@ -55,7 +54,7 @@ void Game::displayHeader(int shift, int customer, double starRating, const std::
 	cout << "║           Kned the Bread             ║\n";
 	cout << "╠══════════════════════════════════════╣\n";
 	cout << "║  Shift: " << left << setfill(' ') << setw(29) << shift << "║\n";
-	cout << "║  Customer: " << left << setw(26) << customer << "║\n";
+	cout << "║  Customer(s) left: " << left << setw(18) << customer << "║\n";
 	cout << "║  Cash Total: $" << left << setw(23) << fixed << setprecision(2) << cashTotal << "║\n";
 	cout << "║  Average Star Rating: " << left << setw(15) << fixed << setprecision(2) << starRating << "║\n";
 	cout << "║  Event: " << left << setw(29) << eventName << "║\n";
@@ -293,16 +292,22 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 	cout << "\nYou earned " << stars << " / 5 stars\n\n";
 	
 
-	cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
-		<< " x " << timeMultiplier;
-
-	if (payMultiplier != 1.0)
-	{
-		cout << " x " << payMultiplier;
-	}
-
-	cout << orderBonus
+		if (payMultiplier == 1)
+		{
+		cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
+		<< " x " << timeMultiplier
+		<< orderBonus
 		<< " = $" << cashPlusBonus << "\n\n";
+		}
+		else
+		{
+			cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
+				<< " x " << timeMultiplier
+				<< " x " << payMultiplier
+				<< orderBonus
+				<< " = $" << cashPlusBonus << "\n\n";
+		}
+
 	}
 	else
 	{
@@ -396,10 +401,56 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 			}
 		}
 	}
-	void Game::PreviewUtilitiesBill(int shift) {
+	void Game::PreviewUtilitiesBill(int shift, int customersLeft, const std::string& eventName) {
 		utilities.generateCosts(shift);
 		clearScreen();
-		displayHeader(shift, 0, 0.0, "NORMAL DAY");
+		displayHeader(shift, customersLeft, 0.0, eventName);
 		utilities.displayPreviewBreakdown();
 		pressEnterToContinue();
+	}
+
+	// Displays a progress bar showing the player's current cash total relative to the utilities cost.
+	void Game::displayProgressBar(double totalCash, double utilitiesCost)
+	{
+		const int labelWidth = 15;
+		const int barWidth = 38 - labelWidth;
+
+		int shadedBoxes = 0;
+		if (utilitiesCost > 0 && totalCash > 0)
+			shadedBoxes = static_cast<int>(totalCash / utilitiesCost * barWidth);
+		if (shadedBoxes > barWidth)
+			shadedBoxes = barWidth;
+		int nonShadedBoxes = barWidth - shadedBoxes;
+
+		//Create the label with the cash and utilities amounts and finds the number of spaces needed to center it
+		std::ostringstream label;
+		label << std::fixed << std::setprecision(2)
+			<< "$" << totalCash << "/$" << utilitiesCost;
+		std::string text = label.str();
+
+		int spaces = labelWidth - static_cast<int>(text.length());
+		if (spaces < 0)
+			spaces = 0;
+		int rightPad = spaces / 2;
+		int leftPad = spaces - rightPad;
+
+		//Adds top border
+		cout << "┌";
+		for (int i = 0; i < barWidth + labelWidth; i++) cout << "─";
+		cout << "┐\n";
+
+		cout << "│";
+		// Adds the shaded and non-shaded boxes
+		for (int i = 0; i < shadedBoxes; i++) cout << "▒";
+		for (int i = 0; i < nonShadedBoxes; i++) cout << "░";
+
+		for (int i = 0; i < leftPad; i++) cout << " ";
+		cout << text;
+		for (int i = 0; i < rightPad; i++) cout << " ";
+		cout << "│\n";
+		
+		//Adds bottom border
+		cout << "└";
+		for (int i = 0; i < barWidth + labelWidth; i++) cout << "─";
+		cout << "┘\n";
 	}

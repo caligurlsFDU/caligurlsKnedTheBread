@@ -151,6 +151,7 @@
     <ClCompile Include="ingredientBook.cpp" />
     <ClCompile Include="ingredientData.cpp" />
     <ClCompile Include="ingredients.cpp" />
+    <ClCompile Include="knedDialogue.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="menu.cpp" />
     <ClCompile Include="order.cpp" />
@@ -174,6 +175,7 @@
     <ClInclude Include="ingredientBook.h" />
     <ClInclude Include="ingredientData.h" />
     <ClInclude Include="ingredients.h" />
+    <ClInclude Include="knedDialogue.h" />
     <ClInclude Include="menu.h" />
     <ClInclude Include="order.h" />
     <ClInclude Include="orderCommand.h" />
