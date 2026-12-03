@@ -26,6 +26,7 @@ public:
 	bool payUtilities(int shift, double averageRating, const std::string& eventName);
 	void gameOver(int shiftsSurvived);
 	void PreviewUtilitiesBill(int shift, int customersLeft, const std::string& eventName);
+	void displayProgressBar(double totalCash, double utilitiesCost);
 
 private:
 	ingredientBook book;

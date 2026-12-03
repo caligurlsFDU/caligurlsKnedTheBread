@@ -399,3 +399,49 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 		utilities.displayPreviewBreakdown();
 		pressEnterToContinue();
 	}
+
+	void Game::displayProgressBar(double totalCash, double utilitiesCost)
+	{
+		const int labelWidth = 15;
+		const int barWidth = 38 - labelWidth;
+
+		// Filled boxes, clamped to 0..40 (also avoids dividing by zero)
+		int shadedBoxes = 0;
+		if (utilitiesCost > 0 && totalCash > 0)
+			shadedBoxes = static_cast<int>(totalCash / utilitiesCost * barWidth);
+		if (shadedBoxes > barWidth)
+			shadedBoxes = barWidth;
+		int nonShadedBoxes = barWidth - shadedBoxes;
+
+		// Label text, with a fresh stream so the lengths aren't mixed up
+		std::ostringstream label;
+		label << std::fixed << std::setprecision(2)
+			<< "$" << totalCash << "/$" << utilitiesCost;
+		std::string text = label.str();
+
+		// Center it; if it can't split evenly, the extra space goes on the right
+		int spaces = labelWidth - static_cast<int>(text.length());
+		if (spaces < 0)
+			spaces = 0;
+		int rightPad = spaces / 2;
+		int leftPad = spaces - rightPad;
+
+		// Top border
+		cout << "┌";
+		for (int i = 0; i < barWidth + labelWidth; i++) cout << "─";
+		cout << "┐\n";
+
+		// Bar row
+		cout << "│";
+		for (int i = 0; i < shadedBoxes; i++) cout << "▒";
+		for (int i = 0; i < nonShadedBoxes; i++) cout << "░";
+		for (int i = 0; i < leftPad; i++) cout << " ";
+		cout << text;
+		for (int i = 0; i < rightPad; i++) cout << " ";
+		cout << "│\n";
+
+		// Bottom border
+		cout << "└";
+		for (int i = 0; i < barWidth + labelWidth; i++) cout << "─";
+		cout << "┘\n";
+	}

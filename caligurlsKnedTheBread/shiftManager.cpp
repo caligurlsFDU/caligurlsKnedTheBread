@@ -81,6 +81,8 @@ void shiftManager::runShift(int shift, Game& game)
 			currentShift.getAverageRating(),
 			events.getCurrentEvent().name
 		);
+		game.displayProgressBar(game.getCashTotal(), game.getBillTotal());
+
 		kned.sayTip(shift); // KNED: Shift 1 tips; quiet on later shifts
 
 		double rating = game.serveCustomer(
