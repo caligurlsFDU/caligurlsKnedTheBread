@@ -6,6 +6,7 @@
 #include "customer.h"
 #include "eventManager.h"
 #include <vector>
+#include "knedDialogue.h" 
 class Game;
 class shiftManager
 {
@@ -20,6 +21,7 @@ private:
 	Shift currentShift;
 	shiftScreens screens;
 	eventManager events;
+	knedDialogue kned;
 	std::vector<Customer> orderBook;
 	int customerIndex = 0;
 };
