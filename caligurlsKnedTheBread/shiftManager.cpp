@@ -32,7 +32,7 @@ void shiftManager::runAllShifts(Game& game)
 			events.getCurrentEvent().scrambleText);
 
 		customerIndex = 0;
-		game.PreviewUtilitiesBill(shift);
+		game.PreviewUtilitiesBill(shift, static_cast<int>(orderBook.size()), events.getCurrentEvent().name);
 
 		runShift(shift, game);
 
@@ -70,7 +70,7 @@ void shiftManager::runShift(int shift, Game& game)
 	kned.sayEvent(today.isNormalDay() ? "NORMAL DAY" : today.name);
 	events.announceEvent();
 
-	int customerNumber = 1;
+	int customerNumber = orderBook.size() - customerIndex;
 
 	while (!currentShift.isShiftOver() &&
 		customerIndex < static_cast<int>(orderBook.size()))
@@ -91,7 +91,7 @@ void shiftManager::runShift(int shift, Game& game)
 		);
 		currentShift.serveCustomer(rating);
 		customerIndex++;
-		customerNumber++;
+		customerNumber--;
 
 		// KNED: reaction, warnings, and maybe an idle thought
 

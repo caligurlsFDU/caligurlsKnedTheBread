@@ -54,7 +54,7 @@ void Game::displayHeader(int shift, int customer, double starRating, const std::
 	cout << "║           Kned the Bread             ║\n";
 	cout << "╠══════════════════════════════════════╣\n";
 	cout << "║  Shift: " << left << setfill(' ') << setw(29) << shift << "║\n";
-	cout << "║  Customer: " << left << setw(26) << customer << "║\n";
+	cout << "║  Customer(s) left: " << left << setw(18) << customer << "║\n";
 	cout << "║  Cash Total: $" << left << setw(23) << fixed << setprecision(2) << cashTotal << "║\n";
 	cout << "║  Average Star Rating: " << left << setw(15) << fixed << setprecision(2) << starRating << "║\n";
 	cout << "║  Event: " << left << setw(29) << eventName << "║\n";
@@ -283,11 +283,22 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 	cout << "\nYou earned " << stars << " / 5 stars\n\n";
 	
 
-	cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
+		if (payMultiplier == 1)
+		{
+		cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
 		<< " x " << timeMultiplier
-		<< " x " << payMultiplier
 		<< orderBonus
 		<< " = $" << cashPlusBonus << "\n\n";
+		}
+		else
+		{
+			cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
+				<< " x " << timeMultiplier
+				<< " x " << payMultiplier
+				<< orderBonus
+				<< " = $" << cashPlusBonus << "\n\n";
+		}
+
 	}
 	else
 	{
@@ -381,10 +392,10 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 			}
 		}
 	}
-	void Game::PreviewUtilitiesBill(int shift) {
+	void Game::PreviewUtilitiesBill(int shift, int customersLeft, const std::string& eventName) {
 		utilities.generateCosts(shift);
 		clearScreen();
-		displayHeader(shift, 0, 0.0, "NORMAL DAY");
+		displayHeader(shift, customersLeft, 0.0, eventName);
 		utilities.displayPreviewBreakdown();
 		pressEnterToContinue();
 	}
