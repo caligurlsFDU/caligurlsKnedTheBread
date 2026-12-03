@@ -10,7 +10,10 @@
 
 void shiftManager::runAllShifts(Game& game)
 {
-	kned.newGame(); // KNED: fresh ratings for this run
+	kned.newGame();              // KNED: fresh ratings for this run
+	game.clearScreen();          // KNED
+	kned.sayOrigin();            // KNED: slow-typed origin story
+	game.pressEnterToContinue(); // KNED: player presses Enter to start
 
 	for (int shift = 1; shift <= shiftConfig::getTotalShifts(); shift++)
 	{
@@ -36,15 +39,11 @@ void shiftManager::runAllShifts(Game& game)
 		if (!game.payUtilities(shift, currentShift.getAverageRating(),
 			events.getCurrentEvent().name))
 		{
-			kned.sayEnding(false);       // KNED: game-over line
+			kned.sayEnding(false);       // KNED: fail = Kned dies
 			game.pressEnterToContinue(); // KNED: pause so it's readable
 			game.gameOver(shift);
 			return;
 		}
-		
-		kned.sayEnding(true);        // KNED: high / middle / low ending
-
-		game.pressEnterToContinue(); // KNED: pause so it's readable
 
 		int choice = showShiftEnd(game);
 
@@ -58,13 +57,16 @@ void shiftManager::runAllShifts(Game& game)
 			return;
 		}
 	}
+
+	kned.sayEnding(true);        // KNED: success = Kned keeps the bakery
+	game.pressEnterToContinue(); // KNED: pause so it's readable
 }
 void shiftManager::runShift(int shift, Game& game)
 {
 	game.resetShiftTotal();
 	currentShift.startShift(shift);
 	game.clearScreen();
-	
+
 	// KNED: shift briefing, then Kned's take on today's event
 
 	kned.sayBriefing(shift);
@@ -83,6 +85,8 @@ void shiftManager::runShift(int shift, Game& game)
 			currentShift.getAverageRating(),
 			events.getCurrentEvent().name
 		);
+		kned.sayTip(shift); // KNED: Shift 1 tips; quiet on later shifts
+
 		double rating = game.serveCustomer(
 			orderBook[customerIndex],
 			shift,
@@ -100,26 +104,21 @@ void shiftManager::runShift(int shift, Game& game)
 		bool pastHalfway = customerIndex * 2 >= static_cast<int>(orderBook.size());
 
 		kned.checkWarnings(currentShift.getAverageRating(), game.getCashTotal(),
-
 			game.getBillTotal(), pastHalfway);
 
 		bool moreCustomers = !currentShift.isShiftOver() &&
-
 			customerIndex < static_cast<int>(orderBook.size());
-
 		if (moreCustomers)
-
 		{
-
 			kned.maybeIdleThought();
-
 		}
+
 		game.pressEnterToContinue();
 	}
 
 	game.finishShift();
 }
-int shiftManager::showShiftEnd(Game & game)
+int shiftManager::showShiftEnd(Game& game)
 {
 	game.displayHeader(currentShift.getShiftNumber(), 0, currentShift.getAverageRating(), events.getCurrentEvent().name);
 
@@ -152,7 +151,7 @@ void shiftManager::showShop(Game& game)
 			std::cout << ingredients::getIngredientName(choice) << " costs $" << shop::getPriceCents(choice) / 100
 				<< "." << std::setw(2) << std::setfill('0') << shop::getPriceCents(choice) % 100 << "\n";
 		}
-		else 
+		else
 		{
 			std::cout << screens.getInvalidChoiceText();
 		}
@@ -213,7 +212,7 @@ int shiftManager::readChoice()
 	// Always clear the rest of the line (including the newline) so the
 	// next prompt starts with fresh input.
 	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Ignore the rest of the line
-	
+
 	if (hasExtraInput) {
 		return -1; // Return an invalid choice if there was extra input
 	}
