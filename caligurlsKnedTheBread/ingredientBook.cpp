@@ -18,7 +18,7 @@ void ingredientBook::loadIngredients()
                 { "pale stuff", "ghost-colored slices", "plain pasty slices", "the white loaf that never got a tan", "printer paper bread" }, 1, 100, {"White"} },
 
             { "Wheat Bread", Category::Bread,
-                { "brown grainy slices", "healthy-looking brown slices", "the loaf that kept its bran" }, 3, 100, {"Whole Wheat Bread", "Wheat", "Whole Wheat"} },
+                { "brown grainy slices", "healthy-looking brown slices", "the loaf that kept its bran" }, 1, 100, {"Whole Wheat Bread", "Wheat", "Whole Wheat"} },
 
             { "Submarine Roll", Category::Bread,
                 { "underwater bread", "the edible U-boat", "the roll with a periscope", "the Navy's favorite sandwich roll" }, 2, 100, {"Sub Roll", "Hoagie Roll", "Hero Roll", "Sub Bun"} },
@@ -52,7 +52,7 @@ void ingredientBook::loadIngredients()
                     { "the pig", "oink-oink meat", "pink pork" }, 1, 100 },
 
                 { "Turkey", Category::Meat,
-                    { "the Thanksgiving bird", "the gobble-gobble bird", "Istanbul slices", "the bird that fears November", "the presidentially pardoned protein" }, 3, 100, {"Turkey Breast"} },
+                    { "the Thanksgiving bird", "the gobble-gobble bird", "Istanbul slices", "the bird that fears November", "the presidentially pardoned protein" }, 1, 100, {"Turkey Breast"} },
 
                 { "Roast Beef", Category::Meat,
                     { "the moo meat", "the slow-cooked cow", "the oven-roasted cow in thin slices" }, 1, 100, {"Beef"} },
