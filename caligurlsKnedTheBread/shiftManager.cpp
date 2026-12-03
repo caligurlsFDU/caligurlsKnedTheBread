@@ -46,6 +46,16 @@ void shiftManager::runAllShifts(Game& game)
 			return;
 		}
 	}
+	// Game completed after Shift 10
+	game.clearScreen();
+
+	std::cout << "\n====================================\n";
+	std::cout << "       CONGRATULATIONS!\n";
+	std::cout << "       YOU COMPLETED THE GAME!\n";
+	std::cout << "====================================\n";
+	std::cout << "Thank you for playing Kned the Bread!\n";
+
+	game.pressEnterToContinue();
 }
 void shiftManager::runShift(int shift, Game& game)
 {

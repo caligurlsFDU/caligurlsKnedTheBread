@@ -19,5 +19,5 @@ int shiftConfig::getCustomerCount(int shift)
 /// Returns true if the shift number can be played (1 to the total number of shifts).
 bool shiftConfig::isValidShift(int shift)
 {
-	return shift >= 1;
+	return shift >= 1 && shift <= getTotalShifts();
 }

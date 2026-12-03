@@ -76,8 +76,15 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 
 	if (isFirstShift)
 	{
-		cout << ingredients::getIngredientListText();
-		cout << finishSandwichOption << ". Finish Sandwich" << endl << endl;
+		vector<const IngredientData*> availableIngredients = book.getAllUnlocked(shift);
+
+		for (int i = 0; i < static_cast<int>(availableIngredients.size()); i++)
+		{
+			cout << i + 1 << ". " << availableIngredients[i]->realName << "\n";
+		}
+
+		cout << "0. Remove an ingredient\n";
+		cout << availableIngredients.size() + 1 << ". Finish Sandwich" << endl << endl;
 	}
 	else
 	{
@@ -170,9 +177,11 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 			cout << "Invalid input. Please enter a number." << endl;
 			continue;
 		}
-		if (ingredients::isValidIngredient(userChoice))
+		vector<const IngredientData*> availableIngredients = book.getAllUnlocked(shift);
+
+		if (userChoice >= 1 && userChoice <= static_cast<int>(availableIngredients.size()))
 		{
-			string name = ingredients::getIngredientName(userChoice);
+			string name = availableIngredients[userChoice - 1]->realName;
 			const vector<string>& currentIngredients = sandwich.getIngredients();
 
 			if (find(currentIngredients.begin(), currentIngredients.end(), name) != currentIngredients.end())
@@ -185,7 +194,7 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 				cout << "Added " << name << ".\n";
 			}
 		}
-		else if (userChoice == removeIngredientOption)
+		else if (userChoice == static_cast<int>(availableIngredients.size()) + 1)
 		{
 			const vector<string>& currentIngredients = sandwich.getIngredients();
 
@@ -285,9 +294,14 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 	
 
 	cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
-		<< " x " << timeMultiplier
-		<< " x " << payMultiplier
-		<< orderBonus
+		<< " x " << timeMultiplier;
+
+	if (payMultiplier != 1.0)
+	{
+		cout << " x " << payMultiplier;
+	}
+
+	cout << orderBonus
 		<< " = $" << cashPlusBonus << "\n\n";
 	}
 	else

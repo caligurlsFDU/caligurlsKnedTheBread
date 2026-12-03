@@ -31,7 +31,7 @@ public:
 	std::vector<const IngredientData*> getByCategory(Category category, int shift) const;
 	std::string findIngredient(const std::string& input, int shift) const;
 	int getPriceCents(const std::string& name) const;
-
+	std::vector<const IngredientData*> getAllUnlocked(int shift) const;
 private:
 	static constexpr int INGREDIENT_COUNT = 61;
 	std::array<IngredientData, INGREDIENT_COUNT> allIngredients;
