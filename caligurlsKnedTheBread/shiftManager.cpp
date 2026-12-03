@@ -63,6 +63,9 @@ void shiftManager::runAllShifts(Game& game)
 	std::cout << "Thank you for playing Kned the Bread!\n";
 
 	game.pressEnterToContinue();
+
+	kned.sayEnding(true);        // KNED: success = Kned keeps the bakery
+	game.pressEnterToContinue(); // KNED: pause so it's readable
 }
 void shiftManager::runShift(int shift, Game& game)
 {
