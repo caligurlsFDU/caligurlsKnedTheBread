@@ -48,7 +48,7 @@ void utilities::doubleRandomCost()
 void utilities::generateCosts(int shift)
 {
     doubledCostName = "";
-	rent = generateRandomCost(5, 10);
+	rent = generateRandomCost(8, 10);
 
     water = 0.0;
     electricity = 0.0;
@@ -57,12 +57,12 @@ void utilities::generateCosts(int shift)
 	groceries = 0.0;
 	miscellaneous = 0.0;
 
-    if (shift >= 2) water = generateRandomCost(5, 10);
-    if (shift >= 3) electricity = generateRandomCost(5, 10);
-    if (shift >= 4) gas = generateRandomCost(5, 10);
-    if (shift >= 5) internet = generateRandomCost(5, 10);
-    if (shift >= 6) groceries = generateRandomCost(8, 10);
-    if (shift >= 7) miscellaneous = generateRandomCost(5, 10);
+    if (shift >= 2) water = generateRandomCost(10, 11);
+    if (shift >= 3) electricity = generateRandomCost(8, 10);
+    if (shift >= 4) gas = generateRandomCost(8, 11);
+    if (shift >= 5) internet = generateRandomCost(9, 10);
+    if (shift >= 6) groceries = generateRandomCost(8, 11);
+    if (shift >= 7) miscellaneous = generateRandomCost(9, 10);
 }
 
 double utilities::getRent() const
