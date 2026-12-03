@@ -36,6 +36,12 @@
     <ClCompile Include="..\caligurlsKnedTheBread\shop.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\caligurlsKnedTheBread\ingredientBook.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\caligurlsKnedTheBread\ingredientData.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
