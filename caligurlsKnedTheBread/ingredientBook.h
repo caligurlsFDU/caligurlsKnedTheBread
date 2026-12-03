@@ -33,7 +33,7 @@ public:
 	int getPriceCents(const std::string& name) const;
 	std::vector<const IngredientData*> getAllUnlocked(int shift) const;
 private:
-	static constexpr int INGREDIENT_COUNT = 61;
+	static constexpr int INGREDIENT_COUNT = 52;
 	std::array<IngredientData, INGREDIENT_COUNT> allIngredients;
 };
 

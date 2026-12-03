@@ -18,7 +18,7 @@ struct IngredientData
     Category category;
     std::vector<std::string> codeWords;
     int unlockShift = 1;
-    int priceCents;
+    int priceCents = 0;
     std::vector<std::string> aliases;
 };
 
