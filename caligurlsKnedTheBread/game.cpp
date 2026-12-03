@@ -281,7 +281,7 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 		else
 		{
 			timeMultiplier = 1;
-			orderBonus = " (On Time...)";
+			orderBonus = " (On Time)";
 		}
 
 	//merging this
@@ -292,13 +292,21 @@ double Game::serveCustomer(Customer& customer, int shift, double payMultiplier, 
 	cout << "\nYou earned " << stars << " / 5 stars\n\n";
 	
 
-	cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
-		<< " x " << timeMultiplier;
-
-	if (payMultiplier != 1.0)
-	{
-		cout << " x " << payMultiplier;
-	}
+		if (payMultiplier == 1)
+		{
+		cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
+		<< " x " << timeMultiplier
+		<< orderBonus
+		<< " = $" << cashPlusBonus << "\n\n";
+		}
+		else
+		{
+			cout << "Money earned this order: Base: $" << fixed << setprecision(2) << cashEarned
+				<< " x " << timeMultiplier << orderBonus
+				<< " x " << payMultiplier << " (Discount)"
+			
+				<< " = $" << cashPlusBonus << "\n\n";
+		}
 
 	cout << orderBonus
 		<< " = $" << cashPlusBonus << "\n\n";
