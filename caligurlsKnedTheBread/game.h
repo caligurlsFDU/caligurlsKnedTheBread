@@ -13,6 +13,7 @@ public:
 	void startGame();
 	double serveCustomer(Customer& customer, int shift, double payMultiplier, bool allOrNothing);
 	double getCashTotal() const;
+	double getBillTotal() const { return utilities.getTotalCost(); } // KNED
 	double getShiftTotal() const;
 	double getAverageRating() const;
 	void giveCash(double cashEarned);
@@ -24,7 +25,8 @@ public:
 		const std::string& eventName);
 	bool payUtilities(int shift, double averageRating, const std::string& eventName);
 	void gameOver(int shiftsSurvived);
-	void PreviewUtilitiesBill(int shift);
+	void PreviewUtilitiesBill(int shift, int customersLeft, const std::string& eventName);
+	void displayProgressBar(double totalCash, double utilitiesCost);
 
 private:
 	ingredientBook book;
