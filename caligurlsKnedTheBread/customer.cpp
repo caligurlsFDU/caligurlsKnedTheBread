@@ -37,6 +37,14 @@ std::string Customer::getOrder() const
 {
 	return orderPrompt;
 }
+std::vector<std::string> Customer::getCorrectSandwich() const
+{
+	return customerOrder;
+}
+bool Customer::checkOrder(std::vector<std::string> orderToCheck) const
+{
+	return orderToCheck == customerOrder;
+}
 void Customer::scrambleOrder()
 {
 	std::mt19937 rng(std::random_device{}());
